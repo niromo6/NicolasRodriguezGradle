@@ -27,3 +27,28 @@ tasks.test {
 application {
     mainClass.set("com.nicolasrodriguez.tema04gradle.Main")
 }
+
+val isWindows = System.getProperty("os.name").lowercase().contains("win")
+
+tasks.register<Exec>("ollamaVersion") {
+    if (isWindows) {
+        commandLine("powershell", "-NoProfile", "-Command", "ollama --version")
+    } else {
+        commandLine("bash", "-lc", "ollama --version")
+    }
+}
+
+tasks.register<Exec>("ollamaPs") {
+    if (isWindows) {
+        commandLine("powershell", "-NoProfile", "-Command", "ollama ps")
+    } else {
+        commandLine("bash", "-lc", "ollama ps")
+    }
+}
+
+tasks.register("llmInfo") {
+    dependsOn("ollamaVersion", "ollamaPs")
+    doLast {
+        println("Demo finalizada")
+    }
+}
