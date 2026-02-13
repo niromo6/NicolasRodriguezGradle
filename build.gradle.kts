@@ -23,3 +23,7 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
 }
+
+application {
+    mainClass.set("com.nicolasrodriguez.tema04gradle.Main")
+}
